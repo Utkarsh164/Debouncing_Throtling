@@ -5,10 +5,11 @@ let countDisplay = document.querySelector(".increment_count");
 let pressCount = 0;
 let triggerCount = 0;
 
-const debouncedCount = _.debounce(() => {
+const throttelCount = _.throttle(() => {
   countDisplay.innerHTML = ++triggerCount;
+  console.log("Send data to backend");
 }, 2000);
 btn.addEventListener("click", () => {
   pressedDisplay.innerHTML = ++pressCount;
-  debouncedCount();
+  throttelCount();
 });
